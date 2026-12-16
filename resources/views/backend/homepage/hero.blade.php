@@ -66,7 +66,12 @@
             </div>
             <div class="card-body">
                 <div class="row g-3">
-                    <div class="col-md-3"><img src="{{ \App\Support\WebsiteMedia::url($slide->main_image_path) }}" alt="{{ $slide->main_image_alt }}" class="img-fluid rounded" style="max-height:220px;object-fit:contain;background:#19263a;width:100%"></div>
+                    <div class="col-md-3">
+                        <img src="{{ \App\Support\HomepageHeroMedia::url($slide->main_image_path) }}" alt="{{ $slide->main_image_alt }}" class="img-fluid rounded" style="max-height:220px;object-fit:contain;background:#19263a;width:100%">
+                        @unless(\App\Support\HomepageHeroMedia::exists($slide->main_image_path))
+                            <div class="small text-danger mt-2" role="status">Current slide image is missing from the server. Select a new image and save this slide.</div>
+                        @endunless
+                    </div>
                     <div class="col-md-9">
                         <form action="{{ route('admin.hero.slides.update', $slide) }}" method="POST" enctype="multipart/form-data">
                             @csrf @method('PUT')

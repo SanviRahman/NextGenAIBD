@@ -11,6 +11,7 @@ use App\Support\HomepageHeroMedia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use RuntimeException;
 
 class HomepageHeroController extends Controller
 {
@@ -106,14 +107,34 @@ class HomepageHeroController extends Controller
 
     public function storeSlide(Request $request)
     {
-        $this->persistSlide($request, new HomepageHeroSlide(), true);
-        return back()->with('hero_success', 'Hero slide created.');
+        try {
+            $this->persistSlide($request, new HomepageHeroSlide(), true);
+        } catch (RuntimeException $exception) {
+            report($exception);
+            return back()->withErrors([
+                'main_image' => 'Could not save the hero slide image. Check the server logs, the media/homepage/hero folder permissions and HERO_PUBLIC_ROOT.',
+            ])->withInput();
+        }
+
+        return back()->with('hero_success', 'Hero slide and image created successfully.');
     }
 
     public function updateSlide(Request $request, HomepageHeroSlide $slide)
     {
-        $this->persistSlide($request, $slide, false);
-        return back()->with('hero_success', 'Hero slide updated.');
+        try {
+            $this->persistSlide($request, $slide, false);
+        } catch (RuntimeException $exception) {
+            report($exception);
+            return back()->withErrors([
+                'main_image' => 'Could not save the hero slide image. Check the server logs, the media/homepage/hero folder permissions and HERO_PUBLIC_ROOT.',
+            ])->withInput();
+        }
+
+        $message = $request->hasFile('main_image')
+            ? 'Hero slide image replaced successfully.'
+            : 'Slide details saved. Main image unchanged (no replacement selected).';
+
+        return back()->with('hero_success', $message);
     }
 
     public function deleteSlide(HomepageHeroSlide $slide)

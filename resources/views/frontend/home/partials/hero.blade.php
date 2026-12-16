@@ -54,10 +54,10 @@
                              data-sda-hero-slide data-duration="{{ $slide->display_duration_ms }}"
                              aria-hidden="{{ $loop->first ? 'false' : 'true' }}">
                             <div class="sda-hero__blob" aria-hidden="true"></div>
-                            @if(\App\Support\WebsiteMedia::exists($slide->background_shape_path))
-                                <img class="sda-hero__shape" src="{{ \App\Support\WebsiteMedia::url($slide->background_shape_path) }}" alt="" loading="lazy">
+                            @if(\App\Support\HomepageHeroMedia::exists($slide->background_shape_path))
+                                <img class="sda-hero__shape" src="{{ \App\Support\HomepageHeroMedia::url($slide->background_shape_path) }}" alt="" loading="lazy">
                             @endif
-                            <img class="sda-hero__image" src="{{ \App\Support\WebsiteMedia::url($slide->main_image_path) }}"
+                            <img class="sda-hero__image" src="{{ \App\Support\HomepageHeroMedia::url($slide->main_image_path) }}"
                                  alt="{{ $slide->main_image_alt }}"
                                  {{ $loop->first ? 'fetchpriority=high' : 'loading=lazy' }}>
                             <div class="sda-hero__broken" aria-hidden="true">Visual coming soon</div>
@@ -76,7 +76,7 @@
                                 <div class="sda-hero__highlight sda-hero__highlight--{{ ($loop->index % 3) + 1 }}">
                                     @if($highlight->link_url)<a href="{{ $highlight->link_url }}" class="sda-hero__highlight-inner">@else<div class="sda-hero__highlight-inner">@endif
                                         @if($highlight->icon_path)
-                                            <span class="sda-hero__highlight-icon"><img src="{{ \App\Support\WebsiteMedia::url($highlight->icon_path) }}" alt="" loading="lazy"></span>
+                                            <span class="sda-hero__highlight-icon"><img src="{{ \App\Support\HomepageHeroMedia::url($highlight->icon_path) }}" alt="" loading="lazy"></span>
                                         @endif
                                         <div class="sda-hero__highlight-copy">
                                             <strong>{{ $highlight->title }}</strong>
